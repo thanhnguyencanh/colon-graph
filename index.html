@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColonGraph · PAIRS Lab</title>
+<meta name="description" content="ColonGraph, surface-structured deformation graphs for dynamic 3D Gaussian Splatting in colonoscopy. Shared tissue motion along the colon surface, with code and results.">
+<meta property="og:title" content="Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy">
+<meta property="og:description" content="ColonGraph · under review at IEEE TMI · PAIRS Lab">
+<meta property="og:image" content="images/overview.jpg">
+<meta name="theme-color" content="#063a7a">
+<link rel="icon" href="https://pairs-lab.github.io/images/brand/pairs-lab-icon-32.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="lab" href="https://pairs-lab.github.io/"><img src="https://pairs-lab.github.io/images/brand/pairs-lab-horizontal.png" alt="PAIRS Lab" width="120" height="35"></a>
+    <nav class="toc" aria-label="Sections"><a href="#abstract">Abstract</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#geometry">Geometry</a><a href="#efficiency">Efficiency</a><a href="#ablation">Ablation</a><a href="#cite">Cite</a></nav>
+    <a class="gh" href="https://github.com/pairs-lab/colonGS" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-paper">
+  <div class="wrap">
+    <p class="venue"><span>Under review</span> IEEE TMI · 2026</p>
+    <h1>ColonGraph</h1>
+    <p class="subtitle subtitle-wide">Surface-structured deformation graphs for dynamic 3D Gaussian Splatting in colonoscopy</p>
+    <p class="authors">
+      <a href="https://pairs-lab.github.io/people/nguyen-van-bang/">Van Bang Nguyen</a><sup>1</sup>,
+      <a href="https://pairs-lab.github.io/people/manh-do-duc/">Duc Manh Do</a><sup>1</sup>,
+      <a href="https://sites.google.com/site/xiemhoang/">Xiem HoangVan</a><sup>1*</sup>,
+      <a href="https://thanhnguyencanh.github.io/">Thanh Nguyen Canh</a><sup>1,2*</sup>
+    </p>
+    <p class="affils"><sup>1</sup>VNU University of Engineering and Technology &nbsp; <sup>2</sup>Japan Advanced Institute of Science and Technology &nbsp; <sup>*</sup>corresponding authors</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/pairs-lab/colonGS">Code <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-solid" href="#video">Video <span aria-hidden="true">▶</span></a>
+    </div>
+    <figure class="teaser teaser-wide">
+      <video autoplay muted loop playsinline poster="videos/teaser.jpg" aria-label="ColonGraph reconstructions of three colon scenes rendered over time"><source src="videos/teaser.mp4" type="video/mp4"></video>
+      <figcaption>ColonGraph reconstructions of three scenes, rendered over time.</figcaption>
+    </figure>
+    <dl class="counters" id="headline"></dl>
+  </div>
+</section>
+
+<section class="block" id="abstract">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">01 · Abstract</p>
+      <h2>Share tissue motion <em>along the colon surface</em></h2>
+    </div>
+    <div class="prose">
+      <p>Dynamic 3D reconstruction from colonoscopy video can support mucosal coverage assessment, retrospective review and navigation. This is difficult because the wall deforms and folds within a narrow lumen. Existing dynamic 3D Gaussian Splatting methods predict deformation per Gaussian and regularize it over Euclidean neighborhoods, which is costly and couples opposite walls.</p>
+      <p>We present <strong>ColonGraph</strong>, a dynamic Gaussian Splatting method that shares tissue motion along the colon surface through a <strong>sparse deformation graph</strong>. It links Gaussians by surface orientation and shared node support and lifts these links to a geodesic control-node graph. A shared network predicts motion at these nodes, message passing coordinates them, and learned blending transfers it to the Gaussians. Adaptive local nodes and bounded residuals recover fine deformation, and a time-conditioned appearance branch absorbs moving-light color changes.</p>
+      <p>On DynamicColon, C3VDv2 and EndoMapper, ColonGraph achieved the highest PSNR and SSIM and reduced the DynamicColon Chamfer distance by 76% relative to ColonSplat, the strongest baseline. It also trained in less than half the time of ColonSplat, rendered at 72 FPS on average and used 1.76 GiB of peak training memory.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="video">
+  <div class="wrap">
+    <p class="kicker">02 · Video</p>
+    <h2>Video</h2>
+    <div class="soon">
+      <img src="videos/teaser.jpg" alt="" loading="lazy">
+      <p><span class="soon-icon" aria-hidden="true">▶</span><strong>The narrated video is coming soon.</strong><br>It will play here from YouTube.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="wrap">
+    <p class="kicker">03 · Method</p>
+    <h2>Predict motion at sparse nodes, not at every Gaussian</h2>
+    <p class="lead">Per-Gaussian deformation models (deep MLP or HexPlane) move every Gaussian on its own. ColonGraph predicts shared motion at about 2,000 surface-connected control nodes and blends it to the Gaussians.</p>
+    <figure class="figure"><img src="images/overview.jpg" alt="ColonGraph overview. Graph initialization from an RGB-D stream and camera poses builds a deformation graph on the canonical Gaussians. Multi-level sparse deformation combines a node MLP, graph passing, learnable blending and adaptive local nodes. A decoupled appearance MLP predicts micro residuals, gain and bias. Rendering and optimization use EMA and flatness losses." width="1727" height="791" loading="lazy"><figcaption>Fig. 2: overview of ColonGraph. Canonical Gaussians are organized into a surface-aware dual-level graph, and the multi-level sparse deformation and decoupled appearance modules predict their time-varying geometry and color for differentiable rendering.</figcaption></figure>
+    <ol class="steps four">
+      <li><b>1</b><h3>Surface-aware graph</h3><p>After a short warm-up, 2,000 control nodes are sampled. Gaussians are linked by surface orientation and shared node support, and these links are lifted to a geodesic graph between the nodes.</p></li>
+      <li><b>2</b><h3>Sparse deformation</h3><p>A shared network predicts each node's motion, message passing on the graph coordinates the nodes, and learned blending moves the Gaussians. Up to 150 adaptive local nodes fix regions the nodes cannot explain.</p></li>
+      <li><b>3</b><h3>Decoupled appearance</h3><p>A time-conditioned branch predicts gain and bias of each Gaussian's color, so the moving light does not push the geometry, plus a small bounded position residual.</p></li>
+      <li><b>4</b><h3>Surface regularization</h3><p>Motion stays smooth along the surface graph but not across separate walls, an EMA reference keeps local shape, and Gaussians flatten onto the wall. A coarse-to-fine schedule turns each part on in turn.</p></li>
+    </ol>
+    <div class="two-figs">
+      <figure class="figure"><img src="images/paradigm.jpg" alt="Three deformation models. Deep MLP and HexPlane deform every Gaussian independently. ColonGraph predicts shared motion at sparse control nodes connected along the surface and blends it to the Gaussians." width="1300" height="699" loading="lazy"><figcaption>Fig. 1: deformation models. Deep MLP and HexPlane methods deform every Gaussian independently, whereas ColonGraph (red dashed box) predicts shared motion at sparse surface-connected control nodes.</figcaption></figure>
+      <figure class="figure"><img src="images/neighbors.jpg" alt="Euclidean versus surface-aware neighborhoods on near walls and a sharp fold. Euclidean links cross the lumen and the fold, surface-aware links follow the wall." width="1200" height="698" loading="lazy"><figcaption>Fig. 3: Euclidean and surface-aware neighborhoods on near walls (top) and a sharp fold (bottom). Euclidean KNN links cross the lumen and the fold (red dashed), whereas ColonGraph links follow the mucosal surface (green).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="results">
+  <div class="wrap">
+    <p class="kicker">04 · Results</p>
+    <h2>Best rendering on synthetic, phantom and clinical data</h2>
+    <p class="lead">Comparison with five dynamic 3DGS methods on held-out frames. DynamicColon tests on an unseen camera path, C3VDv2 on deformable phantoms and EndoMapper on clinical video. Pick a dataset and a metric.</p>
+    <div class="tabs" role="tablist" id="ds-tabs"></div>
+    <div class="metric-row" id="metric-tabs" role="group" aria-label="Metric"></div>
+    <figure class="chart" id="ext-chart"><figcaption><strong id="ext-title"></strong><span id="ext-sub"></span></figcaption><div class="bars"></div></figure>
+    <p class="verdict" id="ext-verdict" role="status"></p>
+    <figure class="figure"><img src="images/qual-c3vd-endomapper.jpg" alt="Rendered test frames of C3VDv2 and EndoMapper for all methods next to the ground truth." width="1800" height="1104" loading="lazy"><figcaption>Fig. 4: qualitative results on test frames of C3VDv2 and EndoMapper.</figcaption></figure>
+    <div class="two-figs">
+      <div>
+        <h3>Gains hold across scenes</h3>
+        <p class="note">Paired Wilcoxon signed-rank tests over all sequences (n = 15, 14 for Endo-4DGS). Wins counts the sequences where ColonGraph is better, and p<sub>adj</sub> is Holm–Bonferroni adjusted over 15 comparisons. All 15 comparisons are significant.</p>
+        <div class="table-scroll"><table class="data-table" id="stat-table"><thead><tr><th rowspan="2">Baseline</th><th colspan="2">PSNR</th><th colspan="2">SSIM</th><th colspan="2">LPIPS</th></tr><tr><th>Wins</th><th>p<sub>adj</sub></th><th>Wins</th><th>p<sub>adj</sub></th><th>Wins</th><th>p<sub>adj</sub></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <h3>Where a baseline wins</h3>
+        <p class="note">On EndoMapper, Endo-4DGX reaches a lower LPIPS (0.317 vs 0.336), as its explicit illumination model keeps fine shading. It trains 3.3 times longer and renders 4.4 times slower. Endo-4DGS did not complete one C3VDv2 sequence, and its C3VDv2 scores cover the other eight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="geometry">
+  <div class="wrap">
+    <p class="kicker">05 · Geometry</p>
+    <h2>A thin, contiguous colon wall</h2>
+    <p class="lead">On DynamicColon, ColonGraph reduces the Chamfer distance by 76.1% and HD95 by 58.6% relative to ColonSplat. Precision measures points on the true surface and recall how much of it is covered. Pick a threshold and a score.</p>
+    <div class="metric-row" id="prf-theta" role="group" aria-label="Threshold"></div>
+    <div class="metric-row" id="prf-metric" role="group" aria-label="Score"></div>
+    <figure class="chart" id="prf-chart"><figcaption><strong id="prf-title"></strong><span>higher is better</span></figcaption><div class="bars"></div></figure>
+    <figure class="figure"><img src="images/qual-dynamiccolon.jpg" alt="DynamicColon renders from the unseen test path with per-frame PSNR, and exterior 3D views against the ground-truth geometry, for all methods." width="1800" height="1059" loading="lazy"><figcaption>Fig. 5: qualitative results on DynamicColon. For each sequence, the top row shows renders from the unseen test trajectory with per-frame PSNR, and the bottom row shows exterior 3D views with the ground-truth geometry.</figcaption></figure>
+    <figure class="figure figure-narrow"><img src="images/lookat.jpg" alt="Interior renders and exterior 3D views of three C3VDv2 sequences for all methods." width="1400" height="1148" loading="lazy"><figcaption>Fig. 6: interior renders (top row) and exterior 3D views (bottom row) on three C3VDv2 sequences. Baseline failures are hidden in the interior renders and appear only in the exterior views.</figcaption></figure>
+  </div>
+</section>
+
+<section class="block alt" id="efficiency">
+  <div class="wrap">
+    <p class="kicker">06 · Efficiency</p>
+    <h2>Faster to train, faster to render, less memory</h2>
+    <p class="lead">Averages over the three datasets on one NVIDIA RTX A4000. Relative to ColonSplat, ColonGraph trains in 55.8% less time, renders 2.1 times faster and uses 73.2% less peak memory.</p>
+    <div class="metric-row" id="eff-metric" role="group" aria-label="Metric"></div>
+    <figure class="chart" id="eff-chart"><figcaption><strong id="eff-title"></strong><span id="eff-sub"></span></figcaption><div class="bars"></div></figure>
+  </div>
+</section>
+
+<section class="block" id="ablation">
+  <div class="wrap">
+    <p class="kicker">07 · Ablation</p>
+    <h2>What each part does</h2>
+    <p class="lead">Each row changes one part and keeps all other settings. The surface-aware graph barely changes the image metrics but lowers the DynamicColon Chamfer distance by 9.3%. Removing the color residual collapses the reconstruction. Orange marks a value worse than the full model.</p>
+    <div class="metric-row" id="abl-ds" role="group" aria-label="Dataset"></div>
+    <div class="table-scroll"><table class="data-table" id="abl-table"><thead></thead><tbody></tbody></table></div>
+    <div class="two-figs">
+      <figure class="figure"><img src="images/nodes.jpg" alt="PSNR on the three datasets and mean FPS for 500, 2,000 and 4,000 control nodes. PSNR peaks at 2,000." width="980" height="692" loading="lazy"><figcaption>Fig. 7: sensitivity to the number of control nodes M. PSNR on the three datasets (left axis) and mean rendering speed (right axis).</figcaption></figure>
+      <figure class="figure"><img src="images/ablation.jpg" alt="DynamicColon reconstructions at two time steps for the full model, 500 control nodes and no color residual." width="1600" height="262" loading="lazy"><figcaption>Fig. 8: qualitative ablation on DynamicColon at two time steps. With 500 control nodes, parts of the wall detach, and without the color residual, the Gaussians scatter in 3D.</figcaption></figure>
+    </div>
+    <p class="note">Limitations. Training is offline (35 to 57 min per scene), so ColonGraph suits retrospective review, coverage assessment and simulation rather than live mapping. It needs external poses and depth, its view-independent color cannot move specular highlights, the graph is fixed after it is built, and Gaussians from the first frame cannot grow into mucosa revealed later.</p>
+  </div>
+</section>
+
+<section class="block alt" id="cite">
+  <div class="wrap">
+    <p class="kicker">08 · Cite</p>
+    <h2>Citation</h2>
+    <div class="bib"><pre id="bibtex">@misc{nguyen2026colongraph,
+  title  = {Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy},
+  author = {Nguyen, Van Bang and Do, Duc Manh and HoangVan, Xiem and Canh, Thanh Nguyen},
+  note   = {Under review at IEEE Transactions on Medical Imaging},
+  year   = {2026}
+}</pre><button type="button" class="copy" id="copy-bib">Copy</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>© 2026 the authors · <a href="https://pairs-lab.github.io/">PAIRS Lab</a> · Results shown are from the manuscript under review and may change.</p>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
