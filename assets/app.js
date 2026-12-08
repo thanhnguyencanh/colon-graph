@@ -138,6 +138,12 @@
   }
   drawAbl();
 
+  // ---- YouTube facade: nothing loads from YouTube until the click ----
+  var yt = $("#yt");
+  if (yt) yt.querySelector("button").addEventListener("click", function () {
+    yt.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt.dataset.id + '?autoplay=1&rel=0" title="ColonGraph video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  });
+
   var links = document.querySelectorAll(".toc a");
   if ("IntersectionObserver" in window) {
     var so = new IntersectionObserver(function (entries) {

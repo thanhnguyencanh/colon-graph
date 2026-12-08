@@ -298,11 +298,6 @@ kbd { padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px;
 .steps.four { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1000px) { .steps.four { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .steps.four { grid-template-columns: 1fr; } }
-.soon { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 260px; margin-top: 24px; border-radius: 12px; background: linear-gradient(135deg, #061a36, #063a7a 60%, #0b55ad); }
-.soon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; }
-.soon p { position: relative; margin: 0; padding: 28px; color: #e6f1ff; text-align: center; font-size: 1.05rem; }
-.soon strong { color: #fff; font-size: 1.25rem; }
-.soon-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; color: #061a36; background: var(--cyan); font-size: 1.5rem; }
 .data-table th[colspan] { text-align: center; }
 .data-table tr.ours td { color: var(--ink); font-weight: 800; background: var(--soft2); }
 .data-table td.best { color: var(--blue); font-weight: 800; }
